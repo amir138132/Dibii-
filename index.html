@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برای دیبای من ❤️</title>
+    <style>
+        body {
+            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            font-family: 'Tahoma', sans-serif; overflow: hidden; text-align: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95); padding: 30px; border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); max-width: 500px; width: 90%;
+            position: relative; z-index: 10; max-height: 80vh; overflow-y: auto;
+        }
+        h1 { color: #d81b60; font-size: 24px; }
+        p { color: #444; line-height: 1.8; font-size: 16px; }
+        .btn-container { display: flex; justify-content: center; gap: 15px; margin-top: 20px; position: relative; height: 60px; }
+        button { padding: 10px 20px; border: none; border-radius: 50px; cursor: pointer; font-family: 'Tahoma'; font-weight: bold; transition: 0.3s; }
+        #yes-btn { background: #ff4d6d; color: white; }
+        #no-btn { background: #adb5bd; color: white; position: absolute; }
+        .hidden { display: none; }
+        .heart-rain { position: absolute; animation: fall linear forwards; z-index: 1; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="step1">
+        <h1>سلام دیبا خانوم! ❤️</h1>
+        <p>می‌خواستم یه چیزی ازت بپرسم... <br> تو تا ابد پیش من می‌مونی؟</p>
+        <div class="btn-container">
+            <button id="yes-btn" onclick="goToStep(2)">بله معلومه 😍</button>
+            <button id="no-btn" onmouseover="moveNo()" onclick="countNo()">خیر 😢</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="step-joke">
+        <h1 style="color: red;">عهههه! 😐</h1>
+        <p>خیلی گاوی دیبا! اصلا قهرم... <br> مگه می‌شه بگی نه؟!</p>
+        <button style="background: #555; color: white;" onclick="goToStep(3)">ببخشید، حالا آشتی؟ 🥺</button>
+    </div>
+
+    <div class="card hidden" id="step-test">
+        <h1>یه سوال مهم!</h1>
+        <p>دیبا، اول راستشو بگو... <br> خدایی دختر خوبی هستی یا نه؟</p>
+        <button style="background: #4caf50; color: white;" onclick="startMainEvent()">آره بابا، خیلی خوبم! 😎</button>
+    </div>
+
+    <div class="card hidden" id="main-event">
+        <h1>دیبایِ قشنگم... ❤️✨</h1>
+        <div style="text-align: justify; padding: 10px;">
+            <p>
+                نمیدونی چقدر خوشحالم که الان داری این متن رو می‌خونی. دیبا، تو برای من فقط یه آدم معمولی نیستی، تو همون لبخندی هستی که بعد از یه روز سخت روی لبام میشینه. تو مثل نوری هستی که به تاریک‌ترین گوشه‌های قلبم تابیدی و همه جا رو روشن کردی. <br><br>
+                از وقتی تو اومدی، دنیا برام رنگ دیگه‌ای پیدا کرده. انگار همه آهنگ‌ها قشنگ‌تر شدن، همه خیابونا دیدنی‌تر شدن و حتی نفس کشیدن هم لذت‌بخش‌تر شده. میخوام بدونی که چقدر بابت تک‌تک لحظه‌هایی که کنارمی ازت ممنونم. مرسی که هستی، مرسی که با چشمای قشنگت به من نگاه می‌کنی و مرسی که اجازه دادی بخشی از دنیای تو باشم. <br><br>
+                دیبا، من قول میدم که همیشه پشتت باشم، قول میدم توی شادی‌ها باهات بخندم و توی غصه‌ها شونه‌هام تکیه‌گاهت باشه. تو با ارزش‌ترین دارایی منی و من تا آخرین نفسم برای خوشحالی تو میجنگم. هیچ‌وقت یادت نره که یه نفر اینجا هست که کل دنیای کوچیکش، توی چشمای تو خلاصه میشه. <br><br>
+                <strong>تا ابد و یک روز، دوستت دارم دیبای من... ❤️</strong>
+            </p>
+        </div>
+    </div>
+
+    <audio id="love-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let noCount = 0;
+        function moveNo() {
+            const noBtn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function countNo() {
+            noCount++;
+            if(noCount >= 7) {
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step-joke').classList.remove('hidden');
+            }
+        }
+
+        function goToStep(step) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            if(step == 2) document.getElementById('step-test').classList.remove('hidden');
+            if(step == 3) document.getElementById('step-test').classList.remove('hidden');
+        }
+
+        function startMainEvent() {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('main-event').classList.remove('hidden');
+            document.getElementById('love-music').play();
+            setInterval(createHeart, 100);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            heart.innerHTML = ['❤️', '💖', '🥰', '✨'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-30px';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.animation = `fall ${Math.random() * 2 + 3}s linear forwards`;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
